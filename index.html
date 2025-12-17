@@ -4,15 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>משחק השברים - למידה אינטראקטיבית</title>
+
+    <!-- תיקון אימוג'ים: Twemoji הופך אימוג'ים לתמונות כדי שלא יופיע ?? -->
+    <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* הוספתי stack של גופני אימוג'י + fallback */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif,
+                         'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji';
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
@@ -39,7 +41,7 @@
             text-align: center;
             color: #666;
             margin-bottom: 30px;
-            font-size: 1.1em;
+            font-size:zs: 1.1em;
         }
 
         .level-selection {
@@ -60,20 +62,9 @@
             font-weight: bold;
         }
 
-        .level-btn.easy {
-            background: #48bb78;
-            color: white;
-        }
-
-        .level-btn.medium {
-            background: #ed8936;
-            color: white;
-        }
-
-        .level-btn.hard {
-            background: #e53e3e;
-            color: white;
-        }
+        .level-btn.easy { background: #48bb78; color: white; }
+        .level-btn.medium { background: #ed8936; color: white; }
+        .level-btn.hard { background: #e53e3e; color: white; }
 
         .level-btn:hover {
             transform: translateY(-3px);
@@ -93,21 +84,9 @@
             border-radius: 10px;
         }
 
-        .score-item {
-            text-align: center;
-        }
-
-        .score-label {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 5px;
-        }
-
-        .score-value {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #667eea;
-        }
+        .score-item { text-align: center; }
+        .score-label { font-size: 0.9em; color: #666; margin-bottom: 5px; }
+        .score-value { font-size: 1.5em; font-weight: bold; color: #667eea; }
 
         .question-area {
             background: #f7fafc;
@@ -164,21 +143,6 @@
             border-radius: 10px;
         }
 
-        .visual-group {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .visual-item {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            max-width: 300px;
-        }
-
         .visual-emoji {
             font-size: 40px;
             width: 50px;
@@ -190,22 +154,11 @@
             position: relative;
         }
 
-        .visual-emoji.filled {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .visual-emoji.empty {
-            opacity: 0.3;
-            filter: grayscale(100%);
-        }
-
-        .visual-emoji.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
+        .visual-emoji.filled { opacity: 1; transform: scale(1); }
+        .visual-emoji.empty { opacity: 0.3; filter: grayscale(100%); }
 
         .visual-hint {
+            width: 100%;
             text-align: center;
             color: #667eea;
             font-weight: bold;
@@ -243,16 +196,8 @@
             transition: all 0.3s;
         }
 
-        .submit-btn:hover {
-            background: #5568d3;
-            transform: scale(1.05);
-        }
-
-        .submit-btn:disabled {
-            background: #cbd5e0;
-            cursor: not-allowed;
-            transform: scale(1);
-        }
+        .submit-btn:hover { background: #5568d3; transform: scale(1.05); }
+        .submit-btn:disabled { background: #cbd5e0; cursor: not-allowed; transform: scale(1); }
 
         .feedback {
             padding: 20px;
@@ -263,32 +208,13 @@
             display: none;
         }
 
-        .feedback.correct {
-            background: #c6f6d5;
-            color: #22543d;
-            border: 2px solid #48bb78;
-        }
-
-        .feedback.incorrect {
-            background: #fed7d7;
-            color: #742a2a;
-            border: 2px solid #e53e3e;
-        }
-
-        .feedback.show {
-            display: block;
-            animation: slideIn 0.3s ease;
-        }
+        .feedback.correct { background: #c6f6d5; color: #22543d; border: 2px solid #48bb78; }
+        .feedback.incorrect { background: #fed7d7; color: #742a2a; border: 2px solid #e53e3e; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
 
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .next-btn {
@@ -304,10 +230,7 @@
             transition: all 0.3s;
         }
 
-        .next-btn:hover {
-            background: #38a169;
-            transform: scale(1.05);
-        }
+        .next-btn:hover { background: #38a169; transform: scale(1.05); }
 
         .completion-message {
             text-align: center;
@@ -318,19 +241,9 @@
             display: none;
         }
 
-        .completion-message.show {
-            display: block;
-        }
-
-        .completion-message h2 {
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
-
-        .completion-message p {
-            font-size: 1.3em;
-            margin-bottom: 30px;
-        }
+        .completion-message.show { display: block; }
+        .completion-message h2 { font-size: 2.5em; margin-bottom: 20px; }
+        .completion-message p { font-size: 1.3em; margin-bottom: 30px; }
 
         .restart-btn {
             padding: 15px 40px;
@@ -349,20 +262,21 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
 
-        .hidden {
-            display: none;
-        }
+        .hidden { display: none; }
+
+        /* כדי ש-twemoji יישאר בגודל של האימוג'י */
+        img.emoji { width: 1em; height: 1em; vertical-align: -0.1em; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>?? משחק השברים ??</h1>
+    <div class="container" id="appRoot">
+        <h1>🎮 משחק השברים 🎮</h1>
         <p class="subtitle">למד על שברים כחלק מכמות בדרך מהנה ואינטראקטיבית!</p>
 
         <div class="level-selection">
-            <button class="level-btn easy" onclick="selectLevel('easy')">קל ??</button>
-            <button class="level-btn medium" onclick="selectLevel('medium')">בינוני ??</button>
-            <button class="level-btn hard" onclick="selectLevel('hard')">מתקדם ??</button>
+            <button class="level-btn easy" onclick="selectLevel('easy', event)">קל 🌟</button>
+            <button class="level-btn medium" onclick="selectLevel('medium', event)">בינוני ⭐⭐</button>
+            <button class="level-btn hard" onclick="selectLevel('hard', event)">מתקדם 🔥</button>
         </div>
 
         <div class="score-board">
@@ -384,21 +298,21 @@
             <div class="question-area">
                 <div class="question-text" id="questionText"></div>
                 <div class="visual-representation" id="visualArea"></div>
-                
+
                 <div class="answer-section">
                     <input type="number" class="answer-input" id="answerInput" placeholder="?">
-                    <button class="submit-btn" onclick="checkAnswer()">בדוק תשובה ?</button>
+                    <button class="submit-btn" onclick="checkAnswer()">בדוק תשובה ✓</button>
                 </div>
 
                 <div class="feedback" id="feedback"></div>
                 <div style="text-align: center;">
-                    <button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">שאלה הבאה ?</button>
+                    <button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">שאלה הבאה →</button>
                 </div>
             </div>
         </div>
 
         <div class="completion-message" id="completionMessage">
-            <h2>?? כל הכבוד! ??</h2>
+            <h2>🎉 כל הכבוד! 🎉</h2>
             <p>סיימת את הרמה בהצלחה!</p>
             <p>הניקוד שלך: <span id="finalScore"></span></p>
             <button class="restart-btn" onclick="restartGame()">שחק שוב</button>
@@ -406,6 +320,13 @@
     </div>
 
     <script>
+        // מפעיל Twemoji על אלמנט ספציפי (כדי שלא יופיע ??)
+        function renderEmojis(targetEl) {
+            if (window.twemoji && targetEl) {
+                twemoji.parse(targetEl, { folder: 'svg', ext: '.svg' });
+            }
+        }
+
         let currentLevel = '';
         let currentQuestionIndex = 0;
         let score = 0;
@@ -415,94 +336,75 @@
         const questionTypes = ['findPart', 'findPartialAmount', 'findWholeAmount'];
 
         const itemTypes = [
-            { name: 'עוגיות', emoji: '??', singular: 'עוגיה' },
-            { name: 'תפוחים', emoji: '??', singular: 'תפוח' },
-            { name: 'כדורים', emoji: '?', singular: 'כדור' },
-            { name: 'פרחים', emoji: '??', singular: 'פרח' },
-            { name: 'ספרים', emoji: '??', singular: 'ספר' },
-            { name: 'עפרונות', emoji: '??', singular: 'עפרון' },
-            { name: 'בלונים', emoji: '??', singular: 'בלון' },
-            { name: 'כוכבים', emoji: '?', singular: 'כוכב' }
+            { name: 'עוגיות', emoji: '🍪', singular: 'עוגיה' },
+            { name: 'תפוחים', emoji: '🍎', singular: 'תפוח' },
+            { name: 'כדורים', emoji: '⚽', singular: 'כדור' },
+            { name: 'פרחים', emoji: '🌸', singular: 'פרח' },
+            { name: 'ספרים', emoji: '📚', singular: 'ספר' },
+            { name: 'עפרונות', emoji: '✏️', singular: 'עפרון' },
+            { name: 'בלונים', emoji: '🎈', singular: 'בלון' },
+            { name: 'כוכבים', emoji: '⭐', singular: 'כוכב' }
         ];
 
         const levelConfig = {
-            easy: {
-                name: 'קל',
-                questions: 6,
-                denominators: [2, 3, 4],
-                maxNumber: 20
-            },
-            medium: {
-                name: 'בינוני',
-                questions: 9,
-                denominators: [2, 3, 4, 5, 6],
-                maxNumber: 30
-            },
-            hard: {
-                name: 'מתקדם',
-                questions: 12,
-                denominators: [2, 3, 4, 5, 6, 8, 10],
-                maxNumber: 50
-            }
+            easy: { name: 'קל', questions: 6, denominators: [2, 3, 4], maxNumber: 20 },
+            medium: { name: 'בינוני', questions: 9, denominators: [2, 3, 4, 5, 6], maxNumber: 30 },
+            hard: { name: 'מתקדם', questions: 12, denominators: [2, 3, 4, 5, 6, 8, 10], maxNumber: 50 }
         };
 
-        function selectLevel(level) {
+        function selectLevel(level, ev) {
             currentLevel = level;
             score = 0;
             currentQuestionIndex = 0;
-            
+
             document.querySelectorAll('.level-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
+            if (ev && ev.target) ev.target.classList.add('active');
+
             document.getElementById('currentLevel').textContent = levelConfig[level].name;
             document.getElementById('score').textContent = score;
-            
+
             generateQuestions();
             showQuestion();
-            
+
             document.getElementById('gameArea').classList.remove('hidden');
             document.getElementById('completionMessage').classList.remove('show');
+
+            // גם על הכפתורים/כותרת
+            renderEmojis(document.getElementById('appRoot'));
         }
 
         function generateQuestions() {
             questions = [];
             const config = levelConfig[currentLevel];
             const questionsPerType = Math.floor(config.questions / 3);
-            
+
             questionTypes.forEach(type => {
                 for (let i = 0; i < questionsPerType; i++) {
                     questions.push(createQuestion(type, config));
                 }
             });
-            
-            // Add remaining questions if needed
+
             while (questions.length < config.questions) {
                 const randomType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
                 questions.push(createQuestion(randomType, config));
             }
-            
-            // Shuffle questions
+
             questions.sort(() => Math.random() - 0.5);
-            
             document.getElementById('totalQuestions').textContent = questions.length;
         }
 
         function createQuestion(type, config) {
             const denominator = config.denominators[Math.floor(Math.random() * config.denominators.length)];
             const numerator = Math.floor(Math.random() * (denominator - 1)) + 1;
-            
-            // בחירת סוג פריט אקראי
             const item = itemTypes[Math.floor(Math.random() * itemTypes.length)];
-            
+
             let question = {};
-            
+
             if (type === 'findPart') {
-                // מציאת החלק: נתון מספר שלם, מצא כמה זה החלק
-                // נבחר מספר שמתחלק במכנה בצורה מדויקת
                 const wholeAmount = Math.floor(Math.random() * (config.maxNumber / denominator - 2)) + 2;
-                const total = wholeAmount * denominator; // תמיד יהיה מתחלק במכנה
-                const answer = (numerator * wholeAmount); // תוצאה שלמה
-                
+                const total = wholeAmount * denominator;
+                const answer = (numerator * wholeAmount);
+
                 question = {
                     type: 'findPart',
                     text: `יש לך ${total} ${item.name}. מה זה`,
@@ -515,11 +417,10 @@
                     visual: { total, filled: answer, showAll: true }
                 };
             } else if (type === 'findPartialAmount') {
-                // מציאת הכמות החלקית: נתון החלק והשבר, מצא את השלם
                 const wholeAmount = Math.floor(Math.random() * (config.maxNumber / denominator - 2)) + 2;
                 const total = wholeAmount * denominator;
-                const partialAmount = (numerator * wholeAmount); // תוצאה שלמה
-                
+                const partialAmount = (numerator * wholeAmount);
+
                 question = {
                     type: 'findPartialAmount',
                     text: `אם`,
@@ -532,15 +433,12 @@
                     visual: { total, filled: partialAmount, showAll: true }
                 };
             } else {
-                // מציאת הכמות השלמה
-                const item2 = { name: 'תלמידים', emoji: '?????', singular: 'תלמיד' };
+                const item2 = { name: 'תלמידים', emoji: '👨‍🎓', singular: 'תלמיד' };
                 const wholeAmount = Math.floor(Math.random() * (config.maxNumber / denominator - 2)) + 2;
                 const total = wholeAmount * denominator;
-                const partialAmount = (numerator * wholeAmount); // תוצאה שלמה
-                
-                // ברמה מתקדמה לא מראים את כל האיור
+                const partialAmount = (numerator * wholeAmount);
                 const showAll = currentLevel !== 'hard';
-                
+
                 question = {
                     type: 'findWholeAmount',
                     text: `בכיתה יש ${partialAmount} ${item2.name}, וזה`,
@@ -553,7 +451,7 @@
                     visual: { total, filled: partialAmount, showAll }
                 };
             }
-            
+
             return question;
         }
 
@@ -570,46 +468,48 @@
                 showCompletion();
                 return;
             }
-            
+
             const q = questions[currentQuestionIndex];
             currentAnswer = q.answer;
-            
+
             document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
-            
+
             const fractionHTML = createFraction(q.numerator, q.denominator);
-            document.getElementById('questionText').innerHTML = 
+            document.getElementById('questionText').innerHTML =
                 `${q.text} ${fractionHTML} ${q.contextText}`;
-            
+
             createVisual(q.visual, q.emoji);
-            
+
             document.getElementById('answerInput').value = '';
             document.getElementById('answerInput').disabled = false;
             document.querySelector('.submit-btn').disabled = false;
             document.getElementById('feedback').classList.remove('show');
             document.getElementById('nextBtn').classList.add('hidden');
             document.getElementById('answerInput').focus();
+
+            // חשוב: להמיר אימוג'ים בתוך השאלה/איור לתמונות
+            renderEmojis(document.getElementById('questionText'));
+            renderEmojis(document.getElementById('visualArea'));
         }
 
         function createVisual(visual, emoji) {
             const visualArea = document.getElementById('visualArea');
             visualArea.innerHTML = '';
-            
+
             if (!visual.showAll) {
-                // ברמה מתקדמה - הצג רק את החלק הידוע
                 const hint = document.createElement('div');
                 hint.className = 'visual-hint';
                 hint.textContent = `מוצגים רק ${visual.filled} פריטים (החלק הידוע) - עליך למצוא את הכמות השלמה!`;
-                
+
                 for (let i = 0; i < visual.filled; i++) {
                     const item = document.createElement('div');
                     item.className = 'visual-emoji filled';
                     item.textContent = emoji;
                     visualArea.appendChild(item);
                 }
-                
+
                 visualArea.appendChild(hint);
             } else {
-                // הצג את כל הפריטים
                 for (let i = 0; i < visual.total; i++) {
                     const item = document.createElement('div');
                     item.className = i < visual.filled ? 'visual-emoji filled' : 'visual-emoji empty';
@@ -617,31 +517,36 @@
                     visualArea.appendChild(item);
                 }
             }
+
+            // גם פה: להפוך אימוג'ים לתמונות
+            renderEmojis(visualArea);
         }
 
         function checkAnswer() {
             const userAnswer = parseInt(document.getElementById('answerInput').value);
             const feedback = document.getElementById('feedback');
-            
+
             if (isNaN(userAnswer)) {
-                feedback.textContent = '?? אנא הזן מספר';
+                feedback.textContent = '⚠️ אנא הזן מספר';
                 feedback.className = 'feedback incorrect show';
+                renderEmojis(feedback);
                 return;
             }
-            
+
             document.getElementById('answerInput').disabled = true;
             document.querySelector('.submit-btn').disabled = true;
-            
+
             if (userAnswer === currentAnswer) {
                 score += 10;
                 document.getElementById('score').textContent = score;
-                feedback.innerHTML = `? נכון מאוד! התשובה היא ${currentAnswer}`;
+                feedback.innerHTML = `✅ נכון מאוד! התשובה היא ${currentAnswer}`;
                 feedback.className = 'feedback correct show';
             } else {
-                feedback.innerHTML = `? לא נכון. התשובה הנכונה היא ${currentAnswer}<br>נסה להבין את הפתרון ולנסות שוב בשאלה הבאה!`;
+                feedback.innerHTML = `❌ לא נכון. התשובה הנכונה היא ${currentAnswer}<br>נסה להבין את הפתרון ולנסות שוב בשאלה הבאה!`;
                 feedback.className = 'feedback incorrect show';
             }
-            
+
+            renderEmojis(feedback);
             document.getElementById('nextBtn').classList.remove('hidden');
         }
 
@@ -654,25 +559,33 @@
             document.getElementById('gameArea').classList.add('hidden');
             document.getElementById('completionMessage').classList.add('show');
             document.getElementById('finalScore').textContent = score;
+
+            renderEmojis(document.getElementById('completionMessage'));
         }
 
         function restartGame() {
             currentLevel = '';
             currentQuestionIndex = 0;
             score = 0;
-            
+
             document.querySelectorAll('.level-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById('currentLevel').textContent = '-';
             document.getElementById('score').textContent = '0';
             document.getElementById('gameArea').classList.add('hidden');
             document.getElementById('completionMessage').classList.remove('show');
+
+            renderEmojis(document.getElementById('appRoot'));
         }
 
-        // Allow Enter key to submit
         document.getElementById('answerInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter' && !this.disabled) {
                 checkAnswer();
             }
+        });
+
+        // פעם אחת בתחילת טעינה (כותרת/כפתורים)
+        window.addEventListener('DOMContentLoaded', () => {
+            renderEmojis(document.getElementById('appRoot'));
         });
     </script>
 </body>
